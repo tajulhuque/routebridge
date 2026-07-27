@@ -7,7 +7,7 @@ The first implementation is intentionally limited to shipment planning, carrier 
 ## Technology
 
 - .NET 10, ASP.NET Core 10, C# 14
-- Entity Framework Core 10 and SQL Server 2025
+- Entity Framework Core 10 with SQL Server 2022 LocalDB or containerized SQL Server 2025
 - Vue 3.5.40, TypeScript, Vite, Pinia, Vue Router
 - xUnit v3, Vitest, Playwright
 - Docker Compose and OpenAPI
@@ -39,35 +39,52 @@ scripts/
 
 - .NET 10 SDK (`10.0.100` or a later compatible feature band)
 - Node.js 22 or newer and npm
-- Docker Desktop with Compose
+- SQL Server 2022 Express LocalDB
+- Optional: Docker Desktop with Compose for SQL Server 2025
 - Optional: SQL Server tooling such as Azure Data Studio or `sqlcmd`
 
-The current workstation has Node and Docker, but the .NET SDK was not available during initial scaffolding.
+LocalDB is the lightweight Windows default. Docker remains a first-class optional profile for machines with enough memory.
 
 ## Local setup
 
-These commands describe the intended workflow once phase 2 and phase 3 are implemented:
+Restore tools, create the LocalDB instance once, and apply migrations:
 
 ```powershell
-docker compose up -d sqlserver
 dotnet restore
+sqllocaldb create RouteBridge
+sqllocaldb start RouteBridge
+dotnet tool restore
 dotnet ef database update --project src/RouteBridge.Infrastructure --startup-project src/RouteBridge.Api
+```
+
+Start the LocalDB-backed application:
+
+```powershell
+.\scripts\start-local.ps1
+```
+
+The web app runs at `http://localhost:5173`; Swagger runs at `http://localhost:5042/swagger`.
+
+### SQL Server 2025 container profile
+
+On a machine with sufficient memory, start the same application and migrations against SQL Server 2025:
+
+```powershell
+.\scripts\start-docker.ps1
+```
+
+The `Docker` ASP.NET Core environment loads `appsettings.Docker.json`. You can also select any SQL Server without changing code:
+
+```powershell
+$env:ConnectionStrings__RouteBridge = '<SQL Server connection string>'
 dotnet run --project src/RouteBridge.Api
 ```
 
-In another terminal:
-
-```powershell
-cd src/RouteBridge.Web
-npm install
-npm run dev
-```
-
-The development SQL password is intentionally local-only and appears in both Compose and application settings. Do not reuse it outside local development.
+The Docker SQL password is intentionally local-only. Do not reuse it outside local development.
 
 ## Database and seed data
 
-EF Core migrations will live under `src/RouteBridge.Infrastructure/Persistence/Migrations`. The API startup project supplies configuration. Deterministic development seed data will be added in phase 3 and applied explicitly through the application startup seeder in Development.
+EF Core migrations live under `src/RouteBridge.Infrastructure/Persistence/Migrations` and work across both SQL Server profiles. LocalDB data persists under the Windows user's profile. Deterministic development seed data will be added in phase 3.
 
 Migration commands:
 
@@ -98,16 +115,16 @@ npx playwright install
 npm test
 ```
 
-Integration tests will use a disposable SQL Server container and therefore require Docker. E2E tests will start the API and web development servers.
+The initial smoke tests do not require a database. Phase 3 will use disposable LocalDB databases for Windows integration tests while preserving an optional container test profile. E2E tests start the API and web development servers.
 
 ## Troubleshooting
 
 - `dotnet` not found: install the .NET 10 SDK and open a new terminal.
-- SQL login failures: wait for `docker compose ps` to report the database healthy and verify port 1433 is free.
+- LocalDB startup failures: run `sqllocaldb info RouteBridge`; logs live under `%LOCALAPPDATA%\Microsoft\Microsoft SQL Server Local DB\Instances\RouteBridge`.
+- Docker SQL login failures: wait for `docker compose ps` to report the database healthy and verify port 1433 is free.
 - Certificate warnings: trust the ASP.NET development certificate with `dotnet dev-certs https --trust`.
 - PowerShell blocks `npm.ps1`: use `npm.cmd` or adjust the execution policy according to your organization’s policy.
 - Stale schema: run the migration update command; do not edit tables manually.
-- Integration container startup failures: confirm Docker Desktop is running and enough memory is available.
+- Docker startup failures: confirm Docker Desktop is running and enough memory is available, or use the LocalDB profile.
 
 See [implementation-plan.md](docs/development/implementation-plan.md) for current progress.
-

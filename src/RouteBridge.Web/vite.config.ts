@@ -6,7 +6,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'https://localhost:7042',
+      '/api': 'http://localhost:5042',
+      '/health': 'http://localhost:5042',
     },
   },
   test: {

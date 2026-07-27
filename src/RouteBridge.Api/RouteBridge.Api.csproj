@@ -3,6 +3,9 @@
     <ProjectReference Include="..\RouteBridge.Application\RouteBridge.Application.csproj" />
     <ProjectReference Include="..\RouteBridge.Infrastructure\RouteBridge.Infrastructure.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Swashbuckle.AspNetCore" />
   </ItemGroup>
 </Project>

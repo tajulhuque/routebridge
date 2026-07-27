@@ -8,7 +8,7 @@
 4. **Application validation plus domain invariants.** Input shape and lookup failures are handled in the application layer; rules that must always hold are enforced by domain behavior.
 5. **REST controllers.** Feature-oriented folders may group DTOs and handlers, while controllers keep endpoint discovery familiar for course participants.
 6. **Problem details.** Validation failures use a stable `errors` dictionary keyed by field or business-rule code.
-7. **SQL Server test fidelity.** Integration tests use SQL Server containers rather than EF’s in-memory provider, preserving relational and provider behavior.
+7. **SQL Server test fidelity.** Windows development and integration tests use persistent or disposable SQL Server Express LocalDB databases rather than EF’s in-memory provider. A SQL Server 2025 Docker profile remains available for compatibility verification.
 8. **Local document adapter.** Metadata is transactional in SQL; file bytes are stored behind `IDocumentStorage`. Failed uploads must be cleaned up or left traceable.
 9. **No production authentication yet.** API and UI include obvious composition points for later identity work but no fake security model.
 10. **Deterministic IDs in seed data.** Known GUIDs and fixed relative scenarios make documentation, SQL exercises, and automation stable.
@@ -31,4 +31,3 @@
 - Final pagination defaults and maximum page size will be chosen with the shipment-list slice.
 - File-size and allowed-content-type limits will be selected with the document slice.
 - Whether activity history is append-only domain events or an explicit audit entity will be decided before shipment details; an explicit persisted activity record is currently favored for teaching SQL investigation.
-

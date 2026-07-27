@@ -9,17 +9,17 @@ This checklist is the delivery record. Update it when a phase starts or finishes
 - [x] Establish the Vue 3/TypeScript/Vite and Playwright skeletons.
 - [x] Add SQL Server 2025 Docker Compose configuration.
 - [x] Document architecture, domain language, assumptions, and agent workflow.
-- [ ] Restore and compile backend projects (blocked: .NET 10 SDK not installed).
+- [x] Restore and compile backend projects.
 - [x] Install frontend dependencies and run build/type-check.
 
 Exit criteria: structure is coherent, dependencies restore, empty shells build, and documentation can guide phase 2.
 
 ## Phase 2 — Domain model and business rules
 
-- [ ] Implement entities, enums, domain errors, and explicit state transitions.
-- [ ] Enforce financial, schedule, eligibility, sequencing, delivery, and invoicing invariants.
-- [ ] Add focused xUnit domain tests for every initial rule.
-- [ ] Build and run domain tests.
+- [x] Implement entities, enums, domain errors, and explicit state transitions.
+- [x] Enforce financial, schedule, eligibility, sequencing, delivery, and invoicing invariants.
+- [x] Add focused xUnit domain tests for every initial rule.
+- [x] Build and run domain tests.
 
 ## Phase 3 — Database and seed data
 
@@ -80,3 +80,5 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 | Date | Phase | Result |
 |---|---|---|
 | 2026-07-26 | 1 | Workspace empty; Node 24.17.0, npm 11.13.0, Docker 29.1.3 and Compose 5.0 available. .NET SDK unavailable. Vue type-check and production build pass; Compose configuration validates. Backend restore/build pending. |
+| 2026-07-26 | Runnable baseline | Installed .NET SDK 10.0.302; backend and frontend builds pass; 2 API and 2 Vue smoke tests pass. Added EF Core 10.0.10 context and initial migration, OpenAPI/Swagger, health endpoints, API-connected Vue shell, and LocalDB/Docker startup profiles. LocalDB runtime verification requires a pending Windows restart. |
+| 2026-07-26 | 2 | Added the Shipment aggregate, carrier eligibility, assignments, ordered stop execution, charges, documents, POD promotion, and invoicing rules. Solution build passes with zero warnings; 18 domain, 2 API integration, and 2 Vue tests pass; frontend production build passes. The empty Application test project has no discoverable tests and times out only when included in the solution-wide test command. |

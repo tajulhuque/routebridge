@@ -6,6 +6,7 @@ services:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: "RouteBridge_dev_2026!"
       MSSQL_PID: "Developer"
+      MSSQL_MEMORY_LIMIT_MB: "1024"
     ports:
       - "1433:1433"
     volumes:
@@ -16,7 +17,10 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
 
 volumes:
   routebridge-sql-data:
-
