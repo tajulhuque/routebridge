@@ -84,7 +84,7 @@ The Docker SQL password is intentionally local-only. Do not reuse it outside loc
 
 ## Database and seed data
 
-EF Core migrations live under `src/RouteBridge.Infrastructure/Persistence/Migrations` and work across both SQL Server profiles. LocalDB data persists under the Windows user's profile. Deterministic development seed data will be added in phase 3.
+EF Core migrations live under `src/RouteBridge.Infrastructure/Persistence/Migrations` and work across both SQL Server profiles. LocalDB data persists under the Windows user's profile. The local and Docker startup scripts apply deterministic development seed data after migrations.
 
 Migration commands:
 
@@ -115,7 +115,7 @@ npx playwright install
 npm test
 ```
 
-The initial smoke tests do not require a database. Phase 3 will use disposable LocalDB databases for Windows integration tests while preserving an optional container test profile. E2E tests start the API and web development servers.
+API smoke tests do not require a database. Persistence integration tests create and remove a uniquely named LocalDB database; the optional container profile remains available for development. E2E tests start the API and web development servers.
 
 ## Troubleshooting
 

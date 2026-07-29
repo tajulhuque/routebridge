@@ -6,15 +6,26 @@ public enum AssignmentStatus { Tendered, Accepted, Rejected, Cancelled }
 
 public sealed class CarrierAssignment
 {
+    private CarrierAssignment()
+    {
+    }
+
     internal CarrierAssignment(Guid carrierId, DateTime tenderedAtUtc)
+        : this(Guid.NewGuid(), carrierId, tenderedAtUtc)
+    {
+    }
+
+    internal CarrierAssignment(Guid id, Guid carrierId, DateTime tenderedAtUtc)
     {
         if (tenderedAtUtc.Kind != DateTimeKind.Utc)
             throw new DomainRuleException("TimestampMustBeUtc", "Tender timestamp must be UTC.");
+        Id = id;
         CarrierId = carrierId;
         TenderedAtUtc = tenderedAtUtc;
         Status = AssignmentStatus.Tendered;
     }
 
+    public Guid Id { get; }
     public Guid CarrierId { get; }
     public DateTime TenderedAtUtc { get; }
     public AssignmentStatus Status { get; private set; }

@@ -9,15 +9,23 @@ public sealed class Shipment
     private readonly List<CarrierAssignment> _assignments = [];
     private readonly List<ShipmentCharge> _charges = [];
     private readonly List<ShipmentDocument> _documents = [];
+    private DateTime? _invoicedAtUtc;
+    private decimal? _invoiceCustomerAmount;
+
+    private Shipment()
+    {
+        ReferenceNumber = null!;
+    }
 
     public Shipment(Guid id, string referenceNumber, EquipmentType equipmentType,
-        decimal customerCharge, decimal carrierPay)
+        decimal customerCharge, decimal carrierPay, Guid? customerId = null)
     {
         if (string.IsNullOrWhiteSpace(referenceNumber))
             throw new DomainRuleException("ReferenceNumberRequired", "A shipment reference number is required.");
         if (customerCharge < 0 || carrierPay < 0)
             throw new DomainRuleException("BaseAmountNegative", "Base shipment amounts cannot be negative.");
         Id = id;
+        CustomerId = customerId;
         ReferenceNumber = referenceNumber.Trim();
         EquipmentType = equipmentType;
         CustomerCharge = customerCharge;
@@ -25,12 +33,15 @@ public sealed class Shipment
     }
 
     public Guid Id { get; }
+    public Guid? CustomerId { get; }
     public string ReferenceNumber { get; }
     public EquipmentType EquipmentType { get; }
     public decimal CustomerCharge { get; }
     public decimal CarrierPay { get; }
     public ShipmentStatus Status { get; private set; }
-    public Invoice? Invoice { get; private set; }
+    public Invoice? Invoice => _invoicedAtUtc.HasValue && _invoiceCustomerAmount.HasValue
+        ? new Invoice(_invoicedAtUtc.Value, _invoiceCustomerAmount.Value)
+        : null;
     public IReadOnlyList<ShipmentStop> Stops => _stops;
     public IReadOnlyList<CarrierAssignment> Assignments => _assignments;
     public IReadOnlyList<ShipmentCharge> Charges => _charges;
@@ -156,9 +167,10 @@ public sealed class Shipment
         RequireStatus(ShipmentStatus.ReadyToInvoice);
         if (occurredUtc.Kind != DateTimeKind.Utc)
             throw new DomainRuleException("TimestampMustBeUtc", "Invoice timestamp must be UTC.");
-        Invoice = new Invoice(occurredUtc, InvoiceableAmount);
+        _invoicedAtUtc = occurredUtc;
+        _invoiceCustomerAmount = InvoiceableAmount;
         Status = ShipmentStatus.Invoiced;
-        return Invoice;
+        return Invoice!;
     }
 
     public void Cancel()

@@ -16,13 +16,24 @@ public sealed class Carrier
 {
     private readonly HashSet<EquipmentType> _equipmentTypes;
 
-    public Carrier(Guid id, string name, bool isActive, DateOnly insuranceExpirationDate,
-        IEnumerable<EquipmentType> equipmentTypes)
+    private Carrier()
     {
+        Name = null!;
+        _equipmentTypes = [];
+    }
+
+    public Carrier(Guid id, string name, bool isActive, DateOnly insuranceExpirationDate,
+        IEnumerable<EquipmentType> equipmentTypes, string? motorCarrierNumber = null)
+    {
+        if (id == Guid.Empty)
+            throw new DomainRuleException("CarrierIdRequired", "A carrier identifier is required.");
         if (string.IsNullOrWhiteSpace(name))
             throw new DomainRuleException("CarrierNameRequired", "Carrier name is required.");
+        if (motorCarrierNumber is not null && string.IsNullOrWhiteSpace(motorCarrierNumber))
+            throw new DomainRuleException("MotorCarrierNumberInvalid", "A motor-carrier number cannot be blank.");
         Id = id;
         Name = name.Trim();
+        MotorCarrierNumber = motorCarrierNumber?.Trim();
         IsActive = isActive;
         InsuranceExpirationDate = insuranceExpirationDate;
         _equipmentTypes = equipmentTypes.ToHashSet();
@@ -30,6 +41,7 @@ public sealed class Carrier
 
     public Guid Id { get; }
     public string Name { get; }
+    public string? MotorCarrierNumber { get; }
     public bool IsActive { get; private set; }
     public DateOnly InsuranceExpirationDate { get; private set; }
     public IReadOnlySet<EquipmentType> EquipmentTypes => _equipmentTypes;

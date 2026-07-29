@@ -25,6 +25,7 @@ try {
     & $dotnet tool run dotnet-ef database update `
         --project src\RouteBridge.Infrastructure `
         --startup-project src\RouteBridge.Api
+    & $dotnet run --project src\RouteBridge.Api --no-launch-profile -- --seed
 
     $api = Start-Process `
         -FilePath $dotnet `

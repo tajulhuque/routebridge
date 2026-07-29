@@ -16,3 +16,5 @@ test-results/
 *.tsbuildinfo
 *.user
 *.suo
+.dotnet-cli/
+.nuget-packages/

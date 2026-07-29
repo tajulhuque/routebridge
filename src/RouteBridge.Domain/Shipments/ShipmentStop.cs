@@ -7,16 +7,27 @@ public enum StopStatus { Pending, Arrived, Completed, Cancelled }
 
 public sealed class ShipmentStop
 {
+    private ShipmentStop()
+    {
+    }
+
     internal ShipmentStop(int sequence, StopType type, DateTime scheduledUtc)
+        : this(Guid.NewGuid(), sequence, type, scheduledUtc)
+    {
+    }
+
+    internal ShipmentStop(Guid id, int sequence, StopType type, DateTime scheduledUtc)
     {
         if (sequence < 1)
             throw new DomainRuleException("InvalidStopSequence", "Stop sequence must be one or greater.");
         EnsureUtc(scheduledUtc, nameof(scheduledUtc));
+        Id = id;
         Sequence = sequence;
         Type = type;
         ScheduledUtc = scheduledUtc;
     }
 
+    public Guid Id { get; }
     public int Sequence { get; internal set; }
     public StopType Type { get; }
     public DateTime ScheduledUtc { get; }

@@ -23,11 +23,11 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 
 ## Phase 3 — Database and seed data
 
-- [ ] Implement `RouteBridgeDbContext`, configurations, indexes, decimal precision, and shipment rowversion.
-- [ ] Add repository/unit-of-work interfaces only where use cases need them.
-- [ ] Add initial migration and deterministic development scenarios.
-- [ ] Add SQL Server container integration-test fixture.
-- [ ] Apply migration, inspect data, and run persistence tests.
+- [x] Implement `RouteBridgeDbContext`, configurations, indexes, decimal precision, and shipment rowversion.
+- [x] Add repository/unit-of-work interfaces only where use cases need them.
+- [x] Add initial migration and deterministic development scenarios.
+- [x] Add a disposable SQL Server LocalDB integration-test fixture while retaining the container profile.
+- [x] Apply migration, inspect data, and run persistence tests.
 
 ## Phase 4 — Core shipment APIs
 
@@ -82,3 +82,4 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 | 2026-07-26 | 1 | Workspace empty; Node 24.17.0, npm 11.13.0, Docker 29.1.3 and Compose 5.0 available. .NET SDK unavailable. Vue type-check and production build pass; Compose configuration validates. Backend restore/build pending. |
 | 2026-07-26 | Runnable baseline | Installed .NET SDK 10.0.302; backend and frontend builds pass; 2 API and 2 Vue smoke tests pass. Added EF Core 10.0.10 context and initial migration, OpenAPI/Swagger, health endpoints, API-connected Vue shell, and LocalDB/Docker startup profiles. LocalDB runtime verification requires a pending Windows restart. |
 | 2026-07-26 | 2 | Added the Shipment aggregate, carrier eligibility, assignments, ordered stop execution, charges, documents, POD promotion, and invoicing rules. Solution build passes with zero warnings; 18 domain, 2 API integration, and 2 Vue tests pass; frontend production build passes. The empty Application test project has no discoverable tests and times out only when included in the solution-wide test command. |
+| 2026-07-27 | 3 | Mapped customers, carriers, shipments, stops, assignments, charges, documents, and invoice state to SQL Server. Added unique business indexes, decimal precision, UTC materialization, shipment rowversion, focused repositories/unit of work, a reviewed migration, stable development scenarios, and disposable LocalDB tests. Solution build passes with zero warnings; 18 domain tests and 5 integration tests pass. |
