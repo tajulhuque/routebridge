@@ -31,10 +31,10 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 
 ## Phase 4 — Core shipment APIs
 
-- [ ] Add consistent problem-details middleware and API conventions.
-- [ ] Add customers, carriers, shipments, stops, charges, and dashboard queries.
-- [ ] Add create/update/status-action endpoints and OpenAPI descriptions.
-- [ ] Add integration tests for valid and invalid workflows.
+- [x] Add consistent problem-details middleware and API conventions.
+- [x] Add customers, carriers, shipments, stops, charges, and dashboard queries.
+- [x] Add create/update/status-action endpoints and OpenAPI descriptions.
+- [x] Add integration tests for valid and invalid workflows.
 
 ## Phase 5 — Vue application shell
 
@@ -83,3 +83,4 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 | 2026-07-26 | Runnable baseline | Installed .NET SDK 10.0.302; backend and frontend builds pass; 2 API and 2 Vue smoke tests pass. Added EF Core 10.0.10 context and initial migration, OpenAPI/Swagger, health endpoints, API-connected Vue shell, and LocalDB/Docker startup profiles. LocalDB runtime verification requires a pending Windows restart. |
 | 2026-07-26 | 2 | Added the Shipment aggregate, carrier eligibility, assignments, ordered stop execution, charges, documents, POD promotion, and invoicing rules. Solution build passes with zero warnings; 18 domain, 2 API integration, and 2 Vue tests pass; frontend production build passes. The empty Application test project has no discoverable tests and times out only when included in the solution-wide test command. |
 | 2026-07-27 | 3 | Mapped customers, carriers, shipments, stops, assignments, charges, documents, and invoice state to SQL Server. Added unique business indexes, decimal precision, UTC materialization, shipment rowversion, focused repositories/unit of work, a reviewed migration, stable development scenarios, and disposable LocalDB tests. Solution build passes with zero warnings; 18 domain tests and 5 integration tests pass. |
+| 2026-07-30 | 4 | Added application operations, REST queries and shipment commands, consistent business-rule problem details, OpenAPI response metadata, and an explicit in-memory demo profile with deterministic seed data. SQL Server and its migrations remain authoritative. Solution build and 7 database-independent API tests pass; SQL-backed persistence tests remain blocked by the damaged machine-level LocalDB instance. |

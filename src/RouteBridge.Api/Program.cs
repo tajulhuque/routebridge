@@ -2,13 +2,19 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using RouteBridge.Application;
+using RouteBridge.Api.ErrorHandling;
 using RouteBridge.Infrastructure;
 using RouteBridge.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddProblemDetails();
+builder.Services.AddProblemDetails(options =>
+{
+    options.CustomizeProblemDetails = context =>
+        context.ProblemDetails.Extensions.TryAdd("traceId", context.HttpContext.TraceIdentifier);
+});
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 builder.Services.AddApplication();
@@ -25,6 +31,15 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+if (builder.Configuration["Database:Provider"]?.Equals(
+        "InMemory", StringComparison.OrdinalIgnoreCase) == true)
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<RouteBridgeDbContext>();
+    await dbContext.Database.EnsureCreatedAsync();
+    await scope.ServiceProvider.GetRequiredService<DevelopmentDataSeeder>().SeedAsync();
+}
 
 if (args.Contains("--seed", StringComparer.OrdinalIgnoreCase))
 {

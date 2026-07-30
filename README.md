@@ -47,7 +47,18 @@ LocalDB is the lightweight Windows default. Docker remains a first-class optiona
 
 ## Local setup
 
-Restore tools, create the LocalDB instance once, and apply migrations:
+For instructional work, start the database-free demo profile:
+
+```powershell
+.\scripts\start-demo.ps1
+```
+
+The demo uses an EF Core in-memory database, loads deterministic sample data, and
+resets whenever the API process restarts. It is not a substitute for SQL Server
+persistence testing.
+
+To use persistent LocalDB instead, restore tools, create the LocalDB instance
+once, and apply migrations:
 
 ```powershell
 dotnet restore

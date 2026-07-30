@@ -16,6 +16,8 @@ $dotnet = if (Get-Command dotnet -ErrorAction SilentlyContinue) {
 Push-Location $repositoryRoot
 
 try {
+    $env:Database__Provider = 'SqlServer'
+
     if (-not (Test-Path -LiteralPath $localDb)) {
         throw 'SQL Server Express LocalDB was not found. See README.md for installation instructions.'
     }
