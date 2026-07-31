@@ -38,9 +38,9 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 
 ## Phase 5 — Vue application shell
 
-- [ ] Establish product visual system, responsive navigation, API client, router, and shared states.
-- [ ] Implement dashboard cards and application-level loading/error handling.
-- [ ] Add component tests and verify a production build.
+- [x] Establish product visual system, responsive navigation, API client, router, and shared states.
+- [x] Implement dashboard cards and application-level loading/error handling.
+- [x] Add component tests and verify a production build.
 
 ## Phase 6 — Shipment creation and listing
 
@@ -84,3 +84,4 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 | 2026-07-26 | 2 | Added the Shipment aggregate, carrier eligibility, assignments, ordered stop execution, charges, documents, POD promotion, and invoicing rules. Solution build passes with zero warnings; 18 domain, 2 API integration, and 2 Vue tests pass; frontend production build passes. The empty Application test project has no discoverable tests and times out only when included in the solution-wide test command. |
 | 2026-07-27 | 3 | Mapped customers, carriers, shipments, stops, assignments, charges, documents, and invoice state to SQL Server. Added unique business indexes, decimal precision, UTC materialization, shipment rowversion, focused repositories/unit of work, a reviewed migration, stable development scenarios, and disposable LocalDB tests. Solution build passes with zero warnings; 18 domain tests and 5 integration tests pass. |
 | 2026-07-30 | 4 | Added application operations, REST queries and shipment commands, consistent business-rule problem details, OpenAPI response metadata, and an explicit in-memory demo profile with deterministic seed data. SQL Server and its migrations remain authoritative. Solution build and 7 database-independent API tests pass; SQL-backed persistence tests remain blocked by the damaged machine-level LocalDB instance. |
+| 2026-07-30 | 5 | Replaced the setup placeholder with an operations-focused Vue shell, responsive navigation, shared API client and Pinia dashboard state, live shipment metrics, recent-load and next-action panels, retry/loading/empty states, and honest placeholders for later workflows. Three component tests and the frontend production build pass. |
