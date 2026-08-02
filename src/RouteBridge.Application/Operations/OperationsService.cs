@@ -21,9 +21,19 @@ public sealed class OperationsService(
             x.InsuranceExpirationDate, x.EquipmentTypes.Order().ToList()))
         .ToList();
 
-    public async Task<IReadOnlyList<ShipmentSummaryDto>> ListShipmentsAsync(
-        CancellationToken cancellationToken) =>
-        (await shipments.ListAsync(cancellationToken)).Select(ToSummary).ToList();
+    public async Task<PagedResult<ShipmentSummaryDto>> ListShipmentsAsync(
+        ShipmentListRequest request,
+        CancellationToken cancellationToken)
+    {
+        var (items, totalCount) = await shipments.SearchAsync(
+            request.Search, request.Status, request.Page, request.PageSize, cancellationToken);
+        return new PagedResult<ShipmentSummaryDto>(
+            items.Select(ToSummary).ToList(),
+            request.Page,
+            request.PageSize,
+            totalCount,
+            (int)Math.Ceiling(totalCount / (double)request.PageSize));
+    }
 
     public async Task<ShipmentDetailDto> GetShipmentAsync(Guid id, CancellationToken cancellationToken) =>
         ToDetail(await RequireShipmentAsync(id, cancellationToken));

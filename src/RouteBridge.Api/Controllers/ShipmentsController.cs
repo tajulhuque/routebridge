@@ -9,9 +9,11 @@ namespace RouteBridge.Api.Controllers;
 public sealed class ShipmentsController(OperationsService operations) : ControllerBase
 {
     [HttpGet]
-    [ProducesResponseType<IReadOnlyList<ShipmentSummaryDto>>(StatusCodes.Status200OK)]
-    public Task<IReadOnlyList<ShipmentSummaryDto>> List(CancellationToken cancellationToken) =>
-        operations.ListShipmentsAsync(cancellationToken);
+    [ProducesResponseType<PagedResult<ShipmentSummaryDto>>(StatusCodes.Status200OK)]
+    public Task<PagedResult<ShipmentSummaryDto>> List(
+        [FromQuery] ShipmentListRequest request,
+        CancellationToken cancellationToken) =>
+        operations.ListShipmentsAsync(request, cancellationToken);
 
     [HttpGet("{id:guid}")]
     [ProducesResponseType<ShipmentDetailDto>(StatusCodes.Status200OK)]

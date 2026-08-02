@@ -28,18 +28,24 @@ describe('DashboardView', () => {
             deliveredMissingPod: 0,
             readyToInvoice: 0,
           },
-          '/api/shipments': [
-            {
-              id: 'shipment-1',
-              referenceNumber: 'RB-1002',
-              customerId: 'customer-1',
-              equipmentType: 1,
-              status: 1,
-              customerCharge: 3200,
-              carrierPay: 2600,
-              stopCount: 2,
-            },
-          ],
+          '/api/shipments': {
+            items: [
+              {
+                id: 'shipment-1',
+                referenceNumber: 'RB-1002',
+                customerId: 'customer-1',
+                equipmentType: 1,
+                status: 1,
+                customerCharge: 3200,
+                carrierPay: 2600,
+                stopCount: 2,
+              },
+            ],
+            page: 1,
+            pageSize: 20,
+            totalCount: 1,
+            totalPages: 1,
+          },
           '/api/customers': [{ id: 'customer-1', name: 'Acme Foods', isActive: true }],
         }
 

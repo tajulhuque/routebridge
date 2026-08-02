@@ -38,6 +38,27 @@ public sealed record ShipmentSummaryDto(
     decimal CarrierPay,
     int StopCount);
 
+public sealed record PagedResult<T>(
+    IReadOnlyList<T> Items,
+    int Page,
+    int PageSize,
+    int TotalCount,
+    int TotalPages);
+
+public sealed class ShipmentListRequest
+{
+    [StringLength(30)]
+    public string? Search { get; init; }
+
+    public ShipmentStatus? Status { get; init; }
+
+    [Range(1, int.MaxValue)]
+    public int Page { get; init; } = 1;
+
+    [Range(1, 100)]
+    public int PageSize { get; init; } = 20;
+}
+
 public sealed record ShipmentDetailDto(
     Guid Id,
     string ReferenceNumber,
@@ -73,7 +94,6 @@ public sealed class CreateShipmentRequest
     [Range(typeof(decimal), "0", "79228162514264337593543950335")]
     public decimal CarrierPay { get; init; }
 
-    [MinLength(1)]
     public IReadOnlyList<CreateStopRequest> Stops { get; init; } = [];
 
     public bool ReadyForAssignment { get; init; }

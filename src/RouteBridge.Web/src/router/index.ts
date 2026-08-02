@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import ComingSoonView from '../views/ComingSoonView.vue'
 import DashboardView from '../views/DashboardView.vue'
+import ShipmentCreateView from '../views/ShipmentCreateView.vue'
+import ShipmentsView from '../views/ShipmentsView.vue'
 
 export default createRouter({
   history: createWebHistory(),
@@ -13,12 +15,12 @@ export default createRouter({
     {
       path: '/shipments',
       name: 'shipments',
-      component: ComingSoonView,
-      props: {
-        eyebrow: 'Phase 6',
-        title: 'Shipment workspace',
-        description: 'Search, filtering, pagination, and shipment creation screens arrive in the next phase.',
-      },
+      component: ShipmentsView,
+    },
+    {
+      path: '/shipments/new',
+      name: 'shipment-create',
+      component: ShipmentCreateView,
     },
     {
       path: '/carriers',

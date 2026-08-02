@@ -28,11 +28,11 @@ export const useDashboardStore = defineStore('dashboard', () => {
     try {
       const [dashboardResult, shipmentResult, customerResult] = await Promise.all([
         getDashboard(signal),
-        getShipments(signal),
+        getShipments({}, signal),
         getCustomers(signal),
       ])
       dashboard.value = dashboardResult
-      shipments.value = shipmentResult
+      shipments.value = shipmentResult.items
       customers.value = customerResult
       lastUpdated.value = new Date()
     } catch (reason) {

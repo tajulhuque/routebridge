@@ -8,7 +8,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'dotnet run --project ../../src/RouteBridge.Api',
+      command: 'dotnet run --project ../../src/RouteBridge.Api -- --environment Demo',
       url: 'http://localhost:5042/health',
       reuseExistingServer: true,
     },
@@ -19,4 +19,3 @@ export default defineConfig({
     },
   ],
 })
-

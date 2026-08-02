@@ -49,6 +49,35 @@ internal sealed class ShipmentRepository(RouteBridgeDbContext dbContext) : IShip
             .OrderByDescending(x => x.ReferenceNumber)
             .ToListAsync(cancellationToken);
 
+    public async Task<(IReadOnlyList<Shipment> Items, int TotalCount)> SearchAsync(
+        string? search,
+        ShipmentStatus? status,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var query = dbContext.Shipments.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(x => x.ReferenceNumber.Contains(term));
+        }
+
+        if (status.HasValue)
+            query = query.Where(x => x.Status == status.Value);
+
+        var totalCount = await query.CountAsync(cancellationToken);
+        var items = await query
+            .Include(x => x.Stops)
+            .Include(x => x.Assignments)
+            .Include(x => x.Charges)
+            .OrderByDescending(x => x.ReferenceNumber)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+        return (items, totalCount);
+    }
+
     public Task<bool> ReferenceNumberExistsAsync(
         string referenceNumber,
         CancellationToken cancellationToken = default) =>
