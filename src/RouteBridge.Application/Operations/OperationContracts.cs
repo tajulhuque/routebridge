@@ -28,6 +28,21 @@ public sealed record ChargeDto(
     decimal CustomerAmount,
     decimal CarrierAmount);
 
+public sealed record AssignmentDto(
+    Guid Id,
+    Guid CarrierId,
+    AssignmentStatus Status,
+    DateTime TenderedAtUtc,
+    DateTime? ClosedAtUtc);
+
+public sealed record CarrierEligibilityDto(
+    Guid CarrierId,
+    string CarrierName,
+    string? MotorCarrierNumber,
+    DateOnly InsuranceExpirationDate,
+    bool IsEligible,
+    IReadOnlyList<string> ReasonCodes);
+
 public sealed record ShipmentSummaryDto(
     Guid Id,
     string ReferenceNumber,
@@ -69,7 +84,19 @@ public sealed record ShipmentDetailDto(
     decimal CarrierPay,
     decimal InvoiceableAmount,
     IReadOnlyList<StopDto> Stops,
-    IReadOnlyList<ChargeDto> Charges);
+    IReadOnlyList<ChargeDto> Charges,
+    IReadOnlyList<AssignmentDto> Assignments,
+    Guid ExecutionVersion,
+    IReadOnlyList<ActivityDto> Activities);
+
+public sealed record ActivityDto(Guid Id, string Action, int? StopSequence, DateTime OccurredUtc, DateTime RecordedUtc);
+
+public sealed class ExecutionRequest
+{
+    [Required]
+    public Guid? ExpectedVersion { get; init; }
+    public DateTime OccurredUtc { get; init; }
+}
 
 public sealed record DashboardDto(
     int TotalShipments,
@@ -114,4 +141,12 @@ public sealed class AddChargeRequest
 
     [Range(typeof(decimal), "0", "79228162514264337593543950335")]
     public decimal CarrierAmount { get; init; }
+}
+
+public sealed class TenderCarrierRequest
+{
+    [Required]
+    public Guid? CarrierId { get; init; }
+
+    public DateOnly BusinessDate { get; init; }
 }

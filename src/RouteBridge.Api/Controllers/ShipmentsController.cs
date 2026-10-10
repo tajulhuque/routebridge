@@ -8,6 +8,20 @@ namespace RouteBridge.Api.Controllers;
 [Produces("application/json")]
 public sealed class ShipmentsController(OperationsService operations) : ControllerBase
 {
+    [HttpPost("{id:guid}/stops/{sequence:int}/actions/{action}")]
+    [ProducesResponseType<ShipmentDetailDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    public Task<ShipmentDetailDto> ExecuteStop(Guid id, int sequence, string action,
+        ExecutionRequest request, CancellationToken cancellationToken) =>
+        operations.ExecuteAsync(id, sequence, action, request, cancellationToken);
+
+    [HttpPost("{id:guid}/execution/{action}")]
+    [ProducesResponseType<ShipmentDetailDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    public Task<ShipmentDetailDto> ExecuteShipment(Guid id, string action,
+        ExecutionRequest request, CancellationToken cancellationToken) =>
+        operations.ExecuteAsync(id, null, action, request, cancellationToken);
+
     [HttpGet]
     [ProducesResponseType<PagedResult<ShipmentSummaryDto>>(StatusCodes.Status200OK)]
     public Task<PagedResult<ShipmentSummaryDto>> List(
@@ -59,4 +73,31 @@ public sealed class ShipmentsController(OperationsService operations) : Controll
     [ProducesResponseType<ShipmentDetailDto>(StatusCodes.Status200OK)]
     public Task<ShipmentDetailDto> Cancel(Guid id, CancellationToken cancellationToken) =>
         operations.CancelAsync(id, cancellationToken);
+
+    [HttpGet("{id:guid}/carrier-eligibility")]
+    [ProducesResponseType<IReadOnlyList<CarrierEligibilityDto>>(StatusCodes.Status200OK)]
+    public Task<IReadOnlyList<CarrierEligibilityDto>> GetCarrierEligibility(
+        Guid id, [FromQuery] DateOnly businessDate, CancellationToken cancellationToken) =>
+        operations.ListCarrierEligibilityAsync(id, businessDate, cancellationToken);
+
+    [HttpPost("{id:guid}/assignments")]
+    [ProducesResponseType<ShipmentDetailDto>(StatusCodes.Status200OK)]
+    public Task<ShipmentDetailDto> TenderCarrier(
+        Guid id, TenderCarrierRequest request, CancellationToken cancellationToken) =>
+        operations.TenderCarrierAsync(id, request, cancellationToken);
+
+    [HttpPost("{id:guid}/assignments/{assignmentId:guid}/actions/accept")]
+    public Task<ShipmentDetailDto> AcceptTender(
+        Guid id, Guid assignmentId, CancellationToken cancellationToken) =>
+        operations.AcceptTenderAsync(id, assignmentId, cancellationToken);
+
+    [HttpPost("{id:guid}/assignments/{assignmentId:guid}/actions/reject")]
+    public Task<ShipmentDetailDto> RejectTender(
+        Guid id, Guid assignmentId, CancellationToken cancellationToken) =>
+        operations.RejectTenderAsync(id, assignmentId, cancellationToken);
+
+    [HttpPost("{id:guid}/assignments/{assignmentId:guid}/actions/cancel")]
+    public Task<ShipmentDetailDto> CancelAssignment(
+        Guid id, Guid assignmentId, CancellationToken cancellationToken) =>
+        operations.CancelAssignmentAsync(id, assignmentId, cancellationToken);
 }

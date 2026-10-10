@@ -103,6 +103,80 @@ public sealed class OperationsService(
     public Task<ShipmentDetailDto> CancelAsync(Guid id, CancellationToken cancellationToken) =>
         ChangeShipmentAsync(id, shipment => shipment.Cancel(), cancellationToken);
 
+    public async Task<IReadOnlyList<CarrierEligibilityDto>> ListCarrierEligibilityAsync(
+        Guid id, DateOnly businessDate, CancellationToken cancellationToken)
+    {
+        var shipment = await RequireShipmentAsync(id, cancellationToken);
+        return (await carriers.ListAsync(cancellationToken))
+            .Select(carrier =>
+            {
+                var result = carrier.EvaluateEligibility(shipment.EquipmentType, businessDate);
+                return new CarrierEligibilityDto(
+                    carrier.Id, carrier.Name, carrier.MotorCarrierNumber,
+                    carrier.InsuranceExpirationDate, result.IsEligible,
+                    result.Reasons.Select(reason => reason.ToString()).ToList());
+            })
+            .OrderByDescending(candidate => candidate.IsEligible)
+            .ThenBy(candidate => candidate.CarrierName)
+            .ToList();
+    }
+
+    public async Task<ShipmentDetailDto> TenderCarrierAsync(
+        Guid id, TenderCarrierRequest request, CancellationToken cancellationToken)
+    {
+        var carrier = await carriers.FindAsync(request.CarrierId ?? Guid.Empty, cancellationToken)
+            ?? throw new ApplicationRuleException("CarrierNotFound", "The selected carrier was not found.");
+        return await ChangeShipmentAsync(id, shipment =>
+            shipment.Tender(carrier, request.BusinessDate, DateTime.UtcNow), cancellationToken);
+    }
+
+    public Task<ShipmentDetailDto> AcceptTenderAsync(
+        Guid id, Guid assignmentId, CancellationToken cancellationToken) =>
+        ChangeAssignmentAsync(id, assignmentId,
+            (shipment, assignment) => shipment.AcceptTender(assignment, DateTime.UtcNow), cancellationToken);
+
+    public Task<ShipmentDetailDto> RejectTenderAsync(
+        Guid id, Guid assignmentId, CancellationToken cancellationToken) =>
+        ChangeAssignmentAsync(id, assignmentId,
+            (shipment, assignment) => shipment.RejectTender(assignment, DateTime.UtcNow), cancellationToken);
+
+    public Task<ShipmentDetailDto> CancelAssignmentAsync(
+        Guid id, Guid assignmentId, CancellationToken cancellationToken) =>
+        ChangeAssignmentAsync(id, assignmentId,
+            (shipment, assignment) => shipment.CancelAssignment(assignment, DateTime.UtcNow), cancellationToken);
+
+    public async Task<ShipmentDetailDto> ExecuteAsync(
+        Guid id, int? sequence, string action, ExecutionRequest request, CancellationToken cancellationToken)
+    {
+        var shipment = await RequireShipmentAsync(id, cancellationToken);
+        if (request.ExpectedVersion != shipment.ExecutionVersion)
+            throw new ApplicationRuleException("ShipmentConflict", "This shipment changed. Refresh before trying again.");
+        switch (action)
+        {
+            case "arrive" when sequence.HasValue: shipment.ArriveStop(sequence.Value, request.OccurredUtc); break;
+            case "complete" when sequence.HasValue: shipment.CompleteStop(sequence.Value, request.OccurredUtc); break;
+            case "start-transit" when !sequence.HasValue: shipment.StartTransit(); break;
+            case "delivered" when !sequence.HasValue: shipment.MarkDelivered(); break;
+            default: throw new ApplicationRuleException("ActionNotFound", "The execution action was not found.");
+        }
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return ToDetail(shipment);
+    }
+
+    private async Task<ShipmentDetailDto> ChangeAssignmentAsync(
+        Guid id,
+        Guid assignmentId,
+        Action<Shipment, CarrierAssignment> change,
+        CancellationToken cancellationToken)
+    {
+        var shipment = await RequireShipmentAsync(id, cancellationToken);
+        var assignment = shipment.Assignments.SingleOrDefault(x => x.Id == assignmentId)
+            ?? throw new ApplicationRuleException("AssignmentNotFound", "The carrier assignment was not found.");
+        change(shipment, assignment);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return ToDetail(shipment);
+    }
+
     private async Task<ShipmentDetailDto> ChangeShipmentAsync(
         Guid id,
         Action<Shipment> change,
@@ -140,5 +214,12 @@ public sealed class OperationsService(
                     x.ActualArrivalUtc, x.ActualDepartureUtc))
                 .ToList(),
             shipment.Charges.Select(x => new ChargeDto(
-                x.Id, x.Type, x.CustomerAmount, x.CarrierAmount)).ToList());
+                x.Id, x.Type, x.CustomerAmount, x.CarrierAmount)).ToList(),
+            shipment.Assignments.OrderByDescending(x => x.TenderedAtUtc)
+                .Select(x => new AssignmentDto(
+                    x.Id, x.CarrierId, x.Status, x.TenderedAtUtc, x.ClosedAtUtc))
+                .ToList(),
+            shipment.ExecutionVersion,
+            shipment.Activities.OrderBy(x => x.RecordedUtc).Select(x => new ActivityDto(
+                x.Id, x.Action, x.StopSequence, x.OccurredUtc, x.RecordedUtc)).ToList());
 }

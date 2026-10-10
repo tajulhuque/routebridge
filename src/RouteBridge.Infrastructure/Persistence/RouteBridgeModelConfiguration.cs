@@ -65,6 +65,19 @@ internal sealed class ShipmentConfiguration : IEntityTypeConfiguration<Shipment>
         builder.Property(x => x.CustomerCharge).HasPrecision(18, 2);
         builder.Property(x => x.CarrierPay).HasPrecision(18, 2);
         builder.Property<byte[]>("RowVersion").IsRowVersion();
+        builder.Property(x => x.ExecutionVersion).IsConcurrencyToken();
+        builder.OwnsMany(x => x.Activities, activities =>
+        {
+            activities.ToTable("ShipmentActivities");
+            activities.WithOwner().HasForeignKey("ShipmentId");
+            activities.HasKey(x => x.Id);
+            activities.Property(x => x.Id).ValueGeneratedNever();
+            activities.Property(x => x.Action).HasMaxLength(40).IsRequired();
+            activities.Property(x => x.StopSequence);
+            activities.Property(x => x.OccurredUtc);
+            activities.Property(x => x.RecordedUtc);
+            activities.HasIndex("ShipmentId");
+        });
         builder.Ignore(x => x.InvoiceableAmount);
         builder.Ignore(x => x.Invoice);
         builder.Property<DateTime?>("_invoicedAtUtc").HasColumnName("InvoicedAtUtc");

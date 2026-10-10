@@ -1,0 +1,152 @@
+[
+  {
+    "layout": "01",
+    "heading": "RouteBridge",
+    "time": "0:00–0:35",
+    "tokens": {
+      "title": "FREIGHT BROKERAGE",
+      "title2": "RouteBridge",
+      "title3": "One shared workflow for every load."
+    },
+    "script": "Imagine a customer calls and says, “I need a refrigerated truck to pick up tomorrow and deliver the next day.” That sounds like a simple request. But for a freight broker, it opens a chain of decisions: what equipment is required, which carrier can take the load, whether that carrier has accepted, and what happens after delivery. RouteBridge is a transportation management app that brings those decisions together around one shipment record."
+  },
+  {
+    "layout": "06",
+    "heading": "Three parties, different responsibilities",
+    "time": "0:35–1:15",
+    "tokens": {
+      "title": "Three parties, different responsibilities",
+      "body1": {
+        "titleHere": "Customer",
+        "titleGoesHere": "Customer",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Requests the movement.\nPays the freight invoice."
+      },
+      "body2": {
+        "titleHere": "Broker",
+        "titleGoesHere": "Broker",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Plans the load.\nCoordinates the agreements."
+      },
+      "body3": {
+        "titleHere": "Carrier",
+        "titleGoesHere": "Carrier",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Supplies truck and driver.\nPerforms the movement."
+      },
+      "footer1": "02"
+    },
+    "script": "To understand the app, it helps to understand the business. The customer hires the brokerage to arrange transportation. The broker coordinates the shipment, but does not own the truck. The carrier supplies the truck and driver and moves the freight. That means the broker is managing two separate agreements: what the customer will pay, and what the carrier will receive. At the same time, the team needs a clear answer to a very practical question: what needs to happen next on this load?"
+  },
+  {
+    "layout": "17",
+    "heading": "One load connects the whole team",
+    "time": "1:15–1:55",
+    "tokens": {
+      "title": "One load connects the whole team",
+      "label1": "Plan",
+      "label2": "Assign",
+      "label3": "Coordinate",
+      "body1": {
+        "titleHere": "Operations",
+        "titleGoesHere": "Operations",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Customer, equipment,\nstops and amounts."
+      },
+      "body2": {
+        "titleHere": "Carrier desk",
+        "titleGoesHere": "Carrier desk",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Eligibility, tender\nand acceptance."
+      },
+      "body3": {
+        "titleHere": "Team lead",
+        "titleGoesHere": "Team lead",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Shared visibility\nand next actions."
+      },
+      "footer1": "03"
+    },
+    "script": "Let’s follow that refrigerated load. An operations coordinator turns the customer request into a shipment plan. The carrier desk then finds capacity and manages the carrier’s response. A team lead uses the dashboard and shipment list to keep track of the work. These are connected tasks, not isolated records. The same shipment carries the plan, its assignment history, and its business context. So when the next person takes over, they can understand the load without rebuilding the story from messages and spreadsheets."
+  },
+  {
+    "layout": "05",
+    "heading": "A clear plan makes a load bookable",
+    "time": "1:55–2:40",
+    "tokens": {
+      "title": "A clear plan makes a load bookable",
+      "body1": {
+        "titleHere": "Capture the request",
+        "titleGoesHere": "Capture the request",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Customer and equipment\nPickup and delivery appointments\nCustomer charge and carrier pay"
+      },
+      "body2": {
+        "titleHere": "Make readiness explicit",
+        "titleGoesHere": "Make readiness explicit",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Save unfinished work as Draft.\nMake a valid plan ready for assignment.\nFind it again with search and filters."
+      },
+      "footer1": "04"
+    },
+    "script": "The first workflow is shipment creation. The coordinator enters the customer, selects refrigerated equipment, and adds the pickup and delivery stops in order. They also record the customer charge and carrier pay separately. If details are still missing, the shipment can remain a draft. When the plan meets the requirements, it becomes ready for assignment. That distinction matters: a load should not be offered to a carrier before the operational plan is usable. Search and status filters then help the team find that shipment and work through the appropriate queue."
+  },
+  {
+    "layout": "06",
+    "heading": "An eligible carrier still has to accept",
+    "time": "2:40–3:25",
+    "tokens": {
+      "title": "An eligible carrier still has to accept",
+      "body1": {
+        "titleHere": "Check eligibility",
+        "titleGoesHere": "Check eligibility",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Active account.\nValid insurance.\nRequired equipment."
+      },
+      "body2": {
+        "titleHere": "Tender the load",
+        "titleGoesHere": "Tender the load",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Offer the shipment.\nRecord the response.\nKeep attempt history."
+      },
+      "body3": {
+        "titleHere": "Confirm assignment",
+        "titleGoesHere": "Confirm assignment",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Acceptance assigns it.\nRejection or cancellation\nallows another attempt."
+      },
+      "footer1": "05"
+    },
+    "script": "Next, the carrier representative needs a carrier who can actually handle the shipment. RouteBridge checks three things: an active account, insurance that has not expired as of the business date, and explicit support for the required equipment. It also explains why a carrier is blocked. But eligibility is only the first question. A tender is an offer; it is not acceptance. The app records tender, accept, reject, and cancel actions separately. If an attempt closes, the team can try another carrier while keeping the history of what happened."
+  },
+  {
+    "layout": "13",
+    "heading": "Other features carry the load through billing",
+    "time": "3:25–4:10",
+    "tokens": {
+      "title": "Other features carry the load through billing",
+      "body1": {
+        "titleHere": "Stop execution",
+        "titleGoesHere": "Stop execution",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Arrival, departure and ordered completion."
+      },
+      "body2": {
+        "titleHere": "Documents",
+        "titleGoesHere": "Documents",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Bills of lading, rate confirmations and POD."
+      },
+      "body3": {
+        "titleHere": "Charges",
+        "titleGoesHere": "Charges",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Separate customer and carrier additions."
+      },
+      "body4": {
+        "titleHere": "Invoicing",
+        "titleGoesHere": "Invoicing",
+        "loremIpsumDolorSitAmetConsecteturAdipiscing": "Delivery evidence establishes billing readiness."
+      },
+      "footer1": "06"
+    },
+    "script": "Other features include stop execution, shipment activity history, document management, additional charges, and invoicing. The business rules remain important throughout. Arriving at a stop is different from completing it, and required stops must finish in sequence. A delivered load also needs proof of delivery before it is ready to invoice. On the financial side, an extra charge can affect the customer and carrier differently. For example, detention might add two hundred fifty dollars to the customer invoice and two hundred dollars to carrier cost. Those are separate amounts, not a single net charge."
+  },
+  {
+    "layout": "01",
+    "heading": "Clear facts. Clear next actions.",
+    "time": "4:10–4:40",
+    "tokens": {
+      "title": "ROUTEBRIDGE",
+      "title2": "Clear facts.\nClear next actions.",
+      "title3": "A shared operational story,\nfrom request to invoice."
+    },
+    "script": "The central idea of RouteBridge is that every shipment should tell a clear operational story. What did the customer request? Who accepted the work? What has actually happened? And what evidence supports billing? By keeping those facts connected and making the rules explicit, the app helps brokerage staff coordinate their work with fewer assumptions. As you look at the app, keep that refrigerated load in mind: one request, several people, and a shared path from planning through completion."
+  }
+]

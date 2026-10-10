@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using RouteBridge.Application.Operations;
 using RouteBridge.Domain.Common;
 
@@ -22,6 +23,10 @@ public sealed class ApiExceptionHandler(
     {
         var (code, message, status) = exception switch
         {
+            DbUpdateConcurrencyException =>
+                ("ShipmentConflict", "This shipment changed. Refresh before trying again.", StatusCodes.Status409Conflict),
+            ApplicationRuleException conflict when conflict.Code == "ShipmentConflict" =>
+                (conflict.Code, conflict.Message, StatusCodes.Status409Conflict),
             ApplicationRuleException application when application.Code.EndsWith(
                 "NotFound", StringComparison.Ordinal) =>
                 (application.Code, application.Message, StatusCodes.Status404NotFound),

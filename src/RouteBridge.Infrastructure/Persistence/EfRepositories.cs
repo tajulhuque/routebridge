@@ -38,6 +38,7 @@ internal sealed class ShipmentRepository(RouteBridgeDbContext dbContext) : IShip
             .Include(x => x.Assignments)
             .Include(x => x.Charges)
             .Include(x => x.Documents)
+            .Include(x => x.Activities)
             .SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
 
     public async Task<IReadOnlyList<Shipment>> ListAsync(CancellationToken cancellationToken = default) =>

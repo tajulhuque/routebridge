@@ -1,0 +1,1 @@
+Sources: local RouteBridge README and domain documentation. All scenarios are illustrative. No external assets. Selected Codex Grid layouts: 01, 06, 17, 05, 13.

@@ -44,16 +44,16 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 
 ## Phase 6 — Shipment creation and listing
 
-- [ ] Implement filter/search/pagination shipment table and status badges.
-- [ ] Implement shipment form with ordered pickup/delivery stops and inline validation.
-- [ ] Support Draft and ReadyForAssignment creation paths.
-- [ ] Add frontend, API, and browser coverage.
+- [x] Implement filter/search/pagination shipment table and status badges.
+- [x] Implement shipment form with ordered pickup/delivery stops and inline validation.
+- [x] Support Draft and ReadyForAssignment creation paths.
+- [x] Add frontend, API, and browser coverage.
 
 ## Phase 7 — Carrier assignment
 
-- [ ] Implement eligibility query with explainable reasons.
-- [ ] Implement tender, accept, reject, and cancel workflows.
-- [ ] Add assignment UI and focused behavior/integration tests.
+- [x] Implement eligibility query with explainable reasons.
+- [x] Implement tender, accept, reject, and cancel workflows.
+- [x] Add assignment UI and focused behavior/integration tests.
 
 ## Phase 8 — Shipment execution
 
@@ -85,3 +85,5 @@ Exit criteria: structure is coherent, dependencies restore, empty shells build, 
 | 2026-07-27 | 3 | Mapped customers, carriers, shipments, stops, assignments, charges, documents, and invoice state to SQL Server. Added unique business indexes, decimal precision, UTC materialization, shipment rowversion, focused repositories/unit of work, a reviewed migration, stable development scenarios, and disposable LocalDB tests. Solution build passes with zero warnings; 18 domain tests and 5 integration tests pass. |
 | 2026-07-30 | 4 | Added application operations, REST queries and shipment commands, consistent business-rule problem details, OpenAPI response metadata, and an explicit in-memory demo profile with deterministic seed data. SQL Server and its migrations remain authoritative. Solution build and 7 database-independent API tests pass; SQL-backed persistence tests remain blocked by the damaged machine-level LocalDB instance. |
 | 2026-07-30 | 5 | Replaced the setup placeholder with an operations-focused Vue shell, responsive navigation, shared API client and Pinia dashboard state, live shipment metrics, recent-load and next-action panels, retry/loading/empty states, and honest placeholders for later workflows. Three component tests and the frontend production build pass. |
+| 2026-08-02 | 6 | Added shipment search, status filtering, pagination, status presentation, and a two-path shipment form with ordered stops and inline validation. Added API, component, and Playwright coverage for shipment creation and listing. |
+| 2026-08-02 | 7 | Added shipment-scoped carrier eligibility with stable reason codes, tender/accept/reject/cancel endpoints, assignment history in shipment detail, and a responsive carrier desk for ready and assigned loads. Three focused API integration tests and one component test pass; the solution and frontend production builds pass with zero warnings. Added a Playwright carrier-assignment flow. |

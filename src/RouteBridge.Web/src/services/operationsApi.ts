@@ -53,6 +53,24 @@ export type ShipmentDetail = ShipmentSummary & {
   invoiceableAmount: number
   stops: Array<CreateStop & { id: string; sequence: number; status: number }>
   charges: unknown[]
+  assignments: CarrierAssignment[]
+}
+
+export type CarrierAssignment = {
+  id: string
+  carrierId: string
+  status: number
+  tenderedAtUtc: string
+  closedAtUtc: string | null
+}
+
+export type CarrierEligibility = {
+  carrierId: string
+  carrierName: string
+  motorCarrierNumber: string | null
+  insuranceExpirationDate: string
+  isEligible: boolean
+  reasonCodes: string[]
 }
 
 export type Customer = {
@@ -81,6 +99,43 @@ export async function getCustomers(signal?: AbortSignal) {
   return getJson<Customer[]>('/api/customers', signal)
 }
 
+export async function getShipment(id: string, signal?: AbortSignal) {
+  return getJson<ShipmentDetail>(`/api/shipments/${id}`, signal)
+}
+
 export async function createShipment(request: CreateShipment, signal?: AbortSignal) {
   return postJson<CreateShipment, ShipmentDetail>('/api/shipments', request, signal)
+}
+
+export async function getCarrierEligibility(
+  shipmentId: string,
+  businessDate: string,
+  signal?: AbortSignal,
+) {
+  return getJson<CarrierEligibility[]>(
+    `/api/shipments/${shipmentId}/carrier-eligibility?businessDate=${businessDate}`,
+    signal,
+  )
+}
+
+export async function tenderCarrier(
+  shipmentId: string,
+  carrierId: string,
+  businessDate: string,
+) {
+  return postJson<{ carrierId: string; businessDate: string }, ShipmentDetail>(
+    `/api/shipments/${shipmentId}/assignments`,
+    { carrierId, businessDate },
+  )
+}
+
+export async function changeAssignment(
+  shipmentId: string,
+  assignmentId: string,
+  action: 'accept' | 'reject' | 'cancel',
+) {
+  return postJson<Record<string, never>, ShipmentDetail>(
+    `/api/shipments/${shipmentId}/assignments/${assignmentId}/actions/${action}`,
+    {},
+  )
 }

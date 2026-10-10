@@ -5,6 +5,9 @@ namespace RouteBridge.Domain.Shipments;
 
 public sealed class Shipment
 {
+    private readonly List<ShipmentActivity> _activities = [];
+    public IReadOnlyList<ShipmentActivity> Activities => _activities;
+    public Guid ExecutionVersion { get; private set; }
     private readonly List<ShipmentStop> _stops = [];
     private readonly List<CarrierAssignment> _assignments = [];
     private readonly List<ShipmentCharge> _charges = [];
@@ -119,6 +122,7 @@ public sealed class Shipment
     {
         RequireExecutionStatus();
         FindStop(sequence).Arrive(occurredUtc);
+        RecordActivity("Arrived", sequence, occurredUtc);
     }
 
     public void CompleteStop(int sequence, DateTime occurredUtc)
@@ -128,6 +132,7 @@ public sealed class Shipment
         if (_stops.Any(x => x.Sequence < sequence && x.Status != StopStatus.Completed))
             throw new DomainRuleException("PriorStopIncomplete", "Required stops must be completed in sequence.");
         stop.Complete(occurredUtc);
+        RecordActivity("Completed", sequence, occurredUtc);
     }
 
     public void StartTransit()
@@ -136,6 +141,7 @@ public sealed class Shipment
         if (!_stops.Any(x => x.Type == StopType.Pickup && x.Status == StopStatus.Completed))
             throw new DomainRuleException("PickupCompletionRequired", "A pickup must be completed before transit starts.");
         Status = ShipmentStatus.InTransit;
+        RecordActivity("InTransit", null, DateTime.UtcNow);
     }
 
     public void MarkDelivered()
@@ -144,6 +150,7 @@ public sealed class Shipment
         if (_stops.Any(x => x.Status != StopStatus.Completed))
             throw new DomainRuleException("AllStopsCompletionRequired", "All required stops must be completed.");
         Status = ShipmentStatus.Delivered;
+        RecordActivity("Delivered", null, DateTime.UtcNow);
     }
 
     public void AddCharge(ShipmentCharge charge)
@@ -178,6 +185,12 @@ public sealed class Shipment
         if (Status is ShipmentStatus.Delivered or ShipmentStatus.ReadyToInvoice or ShipmentStatus.Invoiced or ShipmentStatus.Cancelled)
             throw new DomainRuleException("ShipmentCannotBeCancelled", "The shipment cannot be cancelled in its current status.");
         Status = ShipmentStatus.Cancelled;
+    }
+
+    private void RecordActivity(string action, int? sequence, DateTime occurredUtc)
+    {
+        _activities.Add(new ShipmentActivity(action, sequence, occurredUtc, DateTime.UtcNow));
+        ExecutionVersion = Guid.NewGuid();
     }
 
     private ShipmentStop FindStop(int sequence) =>

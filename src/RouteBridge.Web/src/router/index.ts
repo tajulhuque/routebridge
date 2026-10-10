@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import ComingSoonView from '../views/ComingSoonView.vue'
 import DashboardView from '../views/DashboardView.vue'
+import CarrierDeskView from '../views/CarrierDeskView.vue'
 import ShipmentCreateView from '../views/ShipmentCreateView.vue'
 import ShipmentsView from '../views/ShipmentsView.vue'
 
@@ -25,12 +26,7 @@ export default createRouter({
     {
       path: '/carriers',
       name: 'carriers',
-      component: ComingSoonView,
-      props: {
-        eyebrow: 'Phase 7',
-        title: 'Carrier desk',
-        description: 'Carrier eligibility, tendering, and assignment workflows are coming next.',
-      },
+      component: CarrierDeskView,
     },
     {
       path: '/billing',
